@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #764ba2;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .book-info {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .book-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-borrowed {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .book-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 E-Library Management System</h1>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="books">All Books</button>
+                <button class="tab-btn" data-tab="add">Add Book</button>
+                <button class="tab-btn" data-tab="borrowed">Borrowed Books</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #333;">Dashboard</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalBooks">0</div>
+                        <div class="stat-label">Total Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="availableBooks">0</div>
+                        <div class="stat-label">Available Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="borrowedBooks">0</div>
+                        <div class="stat-label">Borrowed Books</div>
+                    </div>
+                </div>
+                <h3 style="margin-bottom: 15px; color: #333;">Recently Added Books</h3>
+                <div id="recentBooks" class="books-grid"></div>
+            </div>
+
+            <!-- All Books Tab -->
+            <div id="books" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">All Books</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Search books by title, author, or ISBN...">
+                </div>
+                <div id="allBooks" class="books-grid"></div>
+            </div>
+
+            <!-- Add Book Tab -->
+            <div id="add" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">Add New Book</h2>
+                <form id="addBookForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Book Title *</label>
+                            <input type="text" id="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Author *</label>
+                            <input type="text" id="author" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ISBN *</label>
+                            <input type="text" id="isbn" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Self-Help">Self-Help</option>
+                                <option value="Self-Help">Novel</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Publication Year</label>
+                            <input type="number" id="year" min="1000" max="2025">
+                        </div>
+                        <div class="form-group">
+                            <label>Copies Available</label>
+                            <input type="number" id="copies" min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Brief description of the book..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Add Book to Library</button>
+                </form>
+            </div>
+
+            <!-- Borrowed Books Tab -->
+            <div id="borrowed" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">Borrowed Books</h2>
+                <div id="borrowedList" class="books-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let library = {
+        books: [],
+        nextId: 1
+    };
+
+    function saveLibrary() {
+        localStorage.setItem('eLibraryBooks', JSON.stringify(library.books));
+        library.nextId = library.books.length > 0 ? Math.max(...library.books.map(b => b.id)) + 1 : 1;
+    }
+
+    function init() {
+        const storedBooks = localStorage.getItem('eLibraryBooks');
+        
+        if (storedBooks) {
+            library.books = JSON.parse(storedBooks);
+            if (library.books.length > 0) {
+                 library.nextId = Math.max(...library.books.map(b => b.id)) + 1;
+            }
+        } else {
+            addSampleBooks();
+        }
+        
+        updateDashboard();
+        renderAllBooks();
+        renderBorrowedBooks();
+    }
+
+    function addSampleBooks() {
+        const samples = [
+            { id: library.nextId++, title: "Pyaar Chad Dost Rahanda Hai", author: "Armann Gurman", isbn: "9334046201", category: "Novel", year: 2024, copies: 100, available: 100, description: "Explore the depths of love and friendship with this captivating novel, 'Pyaar Chad Dost Rahanda Hai'.", borrowedBy: [] },
+            { id: library.nextId++, title: "To Kill a Mockingbird", author: "Harper Lee", isbn: "9780060173227", category: "other", year: 1960, copies: 100, available: 60, description: "Racial injustice, moral growth, empathy, and childhood innocence.", borrowedBy: [] },
+            { id: library.nextId++, title: "1984", author: "George Orwell", isbn: "9789353496180", category: "Non-Fiction", year: 1949, copies: 60, available: 56, description: "Totalitarianism, surveillance, censorship, and control of truth.", borrowedBy: [] },
+            { id: library.nextId++, title: "The Great Gatsby", author: "F. Scott Fitzgerald", isbn: "9781471173936", category: "Novel", year: 1925, copies: 28, available: 8, description: "The American Dream, wealth, love, illusion, and moral decay.", borrowedBy: [] },
+        ];
+
+        library.books.push(...samples); 
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            btn.classList.add('active');
+            document.getElementById(tab).classList.add('active');
+            
+            if (tab === 'dashboard') updateDashboard();
+            if (tab === 'books') renderAllBooks();
+            if (tab === 'borrowed') renderBorrowedBooks();
+        });
+    });
+
+    document.getElementById('addBookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const book = {
+            id: library.nextId, 
+            title: document.getElementById('title').value,
+            author: document.getElementById('author').value,
+            isbn: document.getElementById('isbn').value,
+            category: document.getElementById('category').value,
+            year: document.getElementById('year').value || 'N/A',
+            copies: parseInt(document.getElementById('copies').value) || 1,
+            available: parseInt(document.getElementById('copies').value) || 1,
+            description: document.getElementById('description').value || 'No description available.',
+            borrowedBy: []
+        };
+        
+        library.books.push(book);
+        
+        saveLibrary(); 
+        
+        e.target.reset();
+        alert('Book added successfully!');
+        updateDashboard();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = library.books.filter(book => 
+            book.title.toLowerCase().includes(query) ||
+            book.author.toLowerCase().includes(query) ||
+            book.isbn.toLowerCase().includes(query)
+        );
+        renderBooks('allBooks', filtered);
+    });
+
+    function updateDashboard() {
+        const total = library.books.length;
+        const available = library.books.reduce((sum, book) => sum + book.available, 0);
+        const borrowed = library.books.reduce((sum, book) => sum + (book.copies - book.available), 0);
+        
+        document.getElementById('totalBooks').textContent = total;
+        document.getElementById('availableBooks').textContent = available;
+        document.getElementById('borrowedBooks').textContent = borrowed;
+        
+        const recent = library.books.slice(-6).reverse();
+        renderBooks('recentBooks', recent);
+    }
+
+    function renderBooks(containerId, books) {
+        const container = document.getElementById(containerId);
+        
+        if (books.length === 0) {
+            container.innerHTML = '<div class="empty-state"><h3>No books found</h3></div>';
+            return;
+        }
+        
+        container.innerHTML = books.map(book => `
+            <div class="book-card">
+                <div class="book-title">${book.title}</div>
+                <div class="book-info"><strong>Author:</strong> ${book.author}</div>
+                <div class="book-info"><strong>ISBN:</strong> ${book.isbn}</div>
+                <div class="book-info"><strong>Category:</strong> ${book.category}</div>
+                <div class="book-info"><strong>Year:</strong> ${book.year}</div>
+                <div class="book-info"><strong>Available:</strong> ${book.available}/${book.copies}</div>
+                <span class="book-status ${book.available > 0 ? 'status-available' : 'status-borrowed'}">
+                    ${book.available > 0 ? 'Available' : 'All Borrowed'}
+                </span>
+                <div class="book-actions">
+                    ${book.available > 0 ? 
+                        `<button class="btn btn-small btn-success" onclick="borrowBook(${book.id})">Borrow</button>` : 
+                        ''}
+                    ${book.available < book.copies ? 
+                        `<button class="btn btn-small" onclick="returnBook(${book.id})">Return</button>` : 
+                        ''}
+                    <button class="btn btn-small btn-danger" onclick="deleteBook(${book.id})">Delete</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderAllBooks() {
+        renderBooks('allBooks', library.books);
+    }
+
+    function renderBorrowedBooks() {
+        const borrowed = library.books.filter(book => book.available < book.copies);
+        renderBooks('borrowedList', borrowed);
+    }
+
+    function borrowBook(id) {
+        const book = library.books.find(b => b.id === id);
+        if (book && book.available > 0) {
+            const borrower = prompt('Enter borrower name:');
+            if (borrower) {
+                book.available--;
+                book.borrowedBy.push({
+                    name: borrower,
+                    date: new Date().toLocaleDateString()
+                });
+                
+                saveLibrary(); 
+                
+                alert('Book borrowed successfully!');
+                updateDashboard();
+                renderAllBooks();
+            }
+        }
+    }
+
+    function returnBook(id) {
+        const book = library.books.find(b => b.id === id);
+        if (book && book.available < book.copies) {
+            book.available++;
+            book.borrowedBy.pop();
+            
+            saveLibrary(); 
+            
+            alert('Book returned successfully!');
+            updateDashboard();
+            renderAllBooks();
+            renderBorrowedBooks();
+        }
+    }
+
+    function deleteBook(id) {
+        if (confirm('Are you sure you want to delete this book?')) {
+            library.books = library.books.filter(b => b.id !== id);
+            
+            saveLibrary(); 
+            
+            alert('Book deleted successfully!');
+            updateDashboard();
+            renderAllBooks();
+            renderBorrowedBooks();
+        }
+    }
+
+    init();
+    </script>
+</body>
+</html>
